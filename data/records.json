@@ -1,0 +1,14 @@
+{
+  "R-1001": {
+    "status": "ready",
+    "owner": "team-a"
+  },
+  "R-1002": {
+    "status": "pending",
+    "owner": "team-b"
+  },
+  "R-1003": {
+    "status": "blocked",
+    "owner": "team-c"
+  }
+}

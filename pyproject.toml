@@ -1,0 +1,23 @@
+[project]
+name = "poc-demo"
+version = "0.1.0"
+description = "Minimal deterministic POC demo starter aligned with the POC build contract"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "evals"]
+pythonpath = ["src", "."]
+addopts = "-m 'not e2e and not live'"
+markers = [
+    "e2e: real browser or UI journey tests",
+    "live: tests requiring a live runtime or model",
+]
