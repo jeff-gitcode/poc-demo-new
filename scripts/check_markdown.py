@@ -10,6 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 SKIP_PREFIXES = ("http://", "https://", "mailto:", "#", "/")
+# docs/pack/ holds verbatim copies of the upstream template pack; their relative
+# links are written against the pack root, not this repository.
+SKIP_REL_DIRS = ("docs/pack/",)
 
 
 def _markdown_files() -> list[Path]:
@@ -20,6 +23,9 @@ def _markdown_files() -> list[Path]:
 
 def _check_file(path: Path) -> list[str]:
     problems: list[str] = []
+    relative = path.relative_to(ROOT).as_posix()
+    if any(relative.startswith(prefix) for prefix in SKIP_REL_DIRS):
+        return problems
     text = path.read_text(encoding="utf-8")
     in_fence = False
     fence_lines = 0
@@ -49,9 +55,16 @@ def _check_file(path: Path) -> list[str]:
 def main() -> int:
     files = _markdown_files()
     problems: list[str] = []
+    checked = 0
+    skipped = 0
     for path in files:
+        relative = path.relative_to(ROOT).as_posix()
+        if any(relative.startswith(prefix) for prefix in SKIP_REL_DIRS):
+            skipped += 1
+            continue
+        checked += 1
         problems.extend(_check_file(path))
-    print(f"markdown check: {len(files)} file(s), {len(problems)} problem(s)")
+    print(f"markdown check: {checked} file(s) checked, {skipped} pack copy(ies) skipped, {len(problems)} problem(s)")
     for problem in problems:
         print(f"FAIL {problem}")
     return 1 if problems else 0
