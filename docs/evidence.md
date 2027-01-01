@@ -1,5 +1,8 @@
 # Evidence — Starter
 
+
+> Starter sample observation — replace with your own observed results after adapting the target.
+
 Observed locally in the starter environment: Linux/WSL2, Python 3.14.4, uv 0.11.7, pytest 9.2.0.
 
 | Check | Command | Observed result |
@@ -14,6 +17,7 @@ Observed locally in the starter environment: Linux/WSL2, Python 3.14.4, uv 0.11.
 | Faulted compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/faulted.json` | `REGRESSION: 4 scenario(s) regressed (tolerance=0.05)`; exit `1` |
 | Reverted compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/reverted.json` | `OK: no regression (tolerance=0.05)`; exit `0` |
 | CLI query | `uv run python -m poc_demo "status R-1001"` | Answer `Record R-1001 is ready; owner team-a.`; exit `0` |
+| Markdown links | `uv run python scripts/check_markdown.py` | `markdown check: 8 file(s), 0 problem(s)`; exit `0` |
 
 ## Not verified
 

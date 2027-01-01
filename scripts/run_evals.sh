@@ -19,6 +19,9 @@ uv run pytest -q
 echo "== target probe =="
 uv run python scripts/probe_target.py
 
+echo "== markdown links =="
+uv run python scripts/check_markdown.py
+
 echo "== deterministic scenario suite =="
 uv run python scripts/run_suite.py --export "$RESULTS_DIR/run_export.json"
 

@@ -1,5 +1,8 @@
 # Verification Matrix — Starter
 
+
+> Starter sample observation — replace with your own observed results after adapting the target.
+
 | Layer | Applicable? | Implementation | Observed verification |
 |---|---|---|---|
 | Unit tests | Yes | `tests/` | 17 unit tests pass as part of the 23-test run |

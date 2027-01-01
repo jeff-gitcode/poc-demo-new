@@ -2,11 +2,11 @@
 
 A runnable minimal starter aligned with the POC demo build contract. It demonstrates the repository structure, adapter seam, scenarios, offline tests, one-command gate, regression compare, CI skeleton, and evidence docs with a small deterministic record-status lookup example.
 
-- **Build contract (pack):** [`../rebuild-from-scratch.md`](../rebuild-from-scratch.md)
-- **Adoption guide (pack):** [`../template-adoption-guide.md`](../template-adoption-guide.md)
-- **Single-entry prompt (pack):** [`../poc-build-prompt.md`](../poc-build-prompt.md)
+- **Build contract (pack):** `template/rebuild-from-scratch.md` in the POC template pack
+- **Adoption guide (pack):** `template/template-adoption-guide.md` in the POC template pack
+- **Single-entry prompt (pack):** `template/poc-build-prompt.md` in the POC template pack
 
-When you copy this starter into a target repository, replace the sample domain, fixtures, scenarios, checks, and docs, and copy or replace the pack-doc links; do not leave sample domain strings behind.
+When you copy this starter into a target repository, replace the sample domain, fixtures, scenarios, checks, and docs; copy the three pack docs into `docs/pack/` (or keep explicit external-pack path references) so links resolve, and never leave sample domain strings behind.
 
 ## Quick start
 
@@ -65,6 +65,8 @@ uv run python scripts/compare_runs.py results/regression-demo/baseline.json resu
 5. Add UI/E2E/report/video layers only if `docs/build-contract.md` records them in scope.
 
 ## Observed local verification
+
+> Starter sample observation — replace this table and the linked evidence docs with your own observed results after adapting the target.
 
 Observed in the starter environment (Linux/WSL2, Python 3.14.4, uv 0.11.7, pytest 9.2.0):
 
