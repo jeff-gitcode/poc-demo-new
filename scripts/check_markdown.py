@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+INLINE_CODE_RE = re.compile(r"`[^`]*`")
 SKIP_PREFIXES = ("http://", "https://", "mailto:", "#", "/")
 # docs/pack/ holds verbatim copies of the upstream template pack; their relative
 # links are written against the pack root, not this repository.
@@ -37,7 +38,8 @@ def _check_file(path: Path) -> list[str]:
             continue
         if in_fence:
             continue
-        for target in LINK_RE.findall(line):
+        scan_line = INLINE_CODE_RE.sub("", line)
+        for target in LINK_RE.findall(scan_line):
             target = target.strip("<>")
             if not target or target.startswith(SKIP_PREFIXES):
                 continue
